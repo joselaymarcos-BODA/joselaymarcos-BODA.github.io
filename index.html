@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: Montserrat, sans-serif;
+}
+input, select, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+button {
+  background: #000;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<input id="nombre" placeholder="Nombre">
+<input id="apellido" placeholder="Apellido">
+
+<select id="asiste" onchange="toggleCantidad()">
+  <option value="">¿Confirmás asistencia?</option>
+  <option value="Sí">Sí</option>
+  <option value="No">No</option>
+</select>
+
+<select id="cantidad" style="display:none">
+  <option value="Voy solo/a">Voy solo/a</option>
+  <option value="Voy +1">Voy +1</option>
+</select>
+
+<button onclick="enviar()">Confirmar</button>
+
+<script>
+function toggleCantidad() {
+  cantidad.style.display = asiste.value === "Sí" ? "block" : "none";
+}
+
+function enviar() {
+  if (!nombre.value || !apellido.value || !asiste.value) {
+    alert("Completá los datos 😊");
+    return;
+  }
+
+  const data = new URLSearchParams({
+    tipo: "confirmacion",
+    nombre: nombre.value,
+    apellido: apellido.value,
+    asiste: asiste.value,
+    cantidad: asiste.value === "Sí" ? cantidad.value : ""
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbwZsT1a_y1yGeALDRgGP3W43sMaRaVlwSXGr3-RmGXr2XD6Uv1vgOEObEvzFt79qNjd1A/exec", {
+    method: "POST",
+    body: data
+  })
+  .then(r => r.text())
+  .then(() => alert("¡Gracias por confirmar! 💍"))
+  .catch(() => alert("Error, intentá nuevamente"));
+}
+</script>
+
+</body>
+</html>

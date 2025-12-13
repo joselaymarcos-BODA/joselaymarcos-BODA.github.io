@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: Montserrat, sans-serif;
+}
+textarea, button {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  margin: 6px 0;
+  font-size: 14px;
+}
+textarea {
+  min-height: 70px;
+}
+button {
+  background: #000;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<textarea id="tema" placeholder="Sumá ese tema que no puede faltar 🎶"></textarea>
+<button onclick="enviar()">Agregar a la playlist</button>
+
+<script>
+function enviar() {
+  const tema = document.getElementById("tema").value.trim();
+  if (!tema) {
+    alert("Escribí un tema 😊");
+    return;
+  }
+
+  const data = new URLSearchParams({
+    tipo: "playlist",
+    tema: tema
+  });
+
+  fetch("https://script.google.com/macros/s/AKfycbwZsT1a_y1yGeALDRgGP3W43sMaRaVlwSXGr3-RmGXr2XD6Uv1vgOEObEvzFt79qNjd1A/exec", {
+    method: "POST",
+    body: data
+  })
+  .then(r => r.text())
+  .then(() => {
+    alert("¡Tema agregado! 🎉");
+    document.getElementById("tema").value = "";
+  })
+  .catch(() => alert("Error, intentá nuevamente"));
+}
+</script>
+
+</body>
+</html>
